@@ -10,38 +10,26 @@ I decided then it was finally a good time to set up a dotfiles repo and learn mo
 
 - `main` branch is my personal laptop: old trusty intel macbook from 2021. What's there works but it is basic. Things may be missing.
 - `work-machine` is the work laptop I use now: an M3. This branch will see most movement. Some things will eventually end up in the `main` branch.
+- `omarchy-mac` (this branch) is a T2 MacBook running [Omarchy](https://omarchy.org/) (Arch Linux). It only has config for software installed there.
 
 ## Dependencies
 
-- Homebrew. Use `brew bundle install` to install deps listed on the [`Brewfile`](https://github.com/julitrows/dotfiles/blob/work-machine/Brewfile). Some like postgres and redis need some additional set up as services in the OS.
-- Oh My Zsh.
+- `git-delta`: used by the git and lazygit configs.
+- `lazygit` 0.66 or newer: older versions may not know the `diffRenderers` setting.
+- `gh` and `glab`: git credential helpers.
+- `pry` (and `pry-byebug` for the debug shortcuts): used by `.pryrc`.
 
 ## How to use the files
 
-1. Clone the repo somewhere. Example: `/Users/<you>/Code/dotfiles`
-2. Except for `.gitignore` and this `README`, assume the repo structure resembles your `~` folder (`/Users/<you>/`).
-3. You'll need to create symlinks from the right place to the file in the repo. Eg:
+1. Clone the repo to `~/code/dotfiles` and check out this branch.
+2. Except for `.gitignore` and this `README`, the repo structure mirrors your `~` folder.
+3. Symlink individual files, not folders, since many config folders also hold app state. Back up any existing file first.
 
 ```sh
-/Users/<you>$ ln -s /Users/<you>/Code/dotfiles/.wezterm.lua .wezterm.lua
-
-# Check its there:
-/Users/<you>$ ls -lha
-# ...
-lrwxr-xr-x@  1 <you>  staff    26B Jun 17 14:13 .wezterm.lua -> Code/dotfiles/.wezterm.lua
-# ...
+mkdir -p ~/.config/git ~/.config/lazygit
+ln -s ~/code/dotfiles/.config/git/config ~/.config/git/config
+ln -s ~/code/dotfiles/.config/lazygit/config.yml ~/.config/lazygit/config.yml
+ln -s ~/code/dotfiles/.pryrc ~/.pryrc
 ```
 
-4. If the file is supposed to be in a folder, you'll need to recreate the structure
-
-```sh
-/Users/<you>$ mkdir -p .config/lazygit
-/Users/<you>$ cd .config/lazygit
-/Users/<you>/.config/lazygit$ ln -s /Users/<you>/Code/dotfiles/.config/.lazygit/config.yml config.yml
-
-# Check its there:
-/Users/<you>/.config/lazygit$ ls -lha
-# ...
-lrwxr-xr-x@ 1 <you>  staff    53B Jun 17 15:00 config.yml -> /Users/<you>/Code/dotfiles/.config/lazygit/config.yml
-# ...
-```
+4. Programs can write through the links (for example `git config --global` or lazygit migrations), so check `git diff` before pushing: this repo is public.
