@@ -1,0 +1,59 @@
+# https://git-scm.com/docs/git-config
+# https://blog.gitbutler.com/how-git-core-devs-configure-git/
+# Global ignores live in ~/.config/git/ignore, which git reads by default.
+
+[core]
+	pager = delta
+[user]
+	name = Julio AG
+	email = julio.antequera.galiano@gmail.com
+[alias]
+	co = checkout
+	br = branch
+	ci = commit
+	st = status
+[branch]
+	sort = -committerdate
+[column]
+	ui = auto
+[commit]
+	verbose = true
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	mnemonicPrefix = true
+	renames = true
+[fetch]
+	all = true
+	prune = true
+[help]
+	autocorrect = prompt
+[init]
+	defaultBranch = main
+[interactive]
+	diffFilter = delta --color-only
+[merge]
+	ff = no
+	conflictstyle = diff3
+[pull]
+	rebase = true
+[push]
+	default = current
+	autoSetupRemote = true
+[rerere]
+	enabled = true
+	autoupdate = true
+[tag]
+	sort = version:refname
+[delta]
+	navigate = true    # use n and N to move between diff sections
+	side-by-side = true
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential
+[credential "https://gitlab.com"]
+	helper =
+	helper = !glab auth git-credential
