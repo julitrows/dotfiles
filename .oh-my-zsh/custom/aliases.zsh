@@ -20,16 +20,23 @@
 # For a full list of active aliases, run `alias`.
 #
 # Config
-alias zshconf="nvim ~/.zshrc"
-alias wezconf="nvim ~/.wezterm.lua"
-alias dotfiles="nvim ~/Code/dotfiles"
+alias zshconf="code ~/.zshrc"
+alias wezconf="code ~/.wezterm.lua"
+alias dotfiles="code ~/Code/dotfiles"
+# Rails
+alias assets="rm -rf public/assets public/packs public/packs-test && bundle exec rails assets:clobber assets:precompile"
+alias migratedb="bundle exec rails db:migrate db:test:prepare parallel:prepare"
+alias parallel="bundle exec parallel_rspec -n 8"
+alias factories_system="RD_PROF=1 EVENT_PROF='factory.create' FPROF=flamegraph FDOC=1 bundle exec rspec spec/system"
+alias factories_unit="RD_PROF=1 TAG_PROF=type EVENT_PROF='factory.create' FPROF=flamegraph FDOC=1 bundle exec rspec --exclude-pattern 'spec/system/**/*_spec.rb'"
 
-alias noctavox="cd ~/Code/noctavox/ && git pull && cargo run --release"
-alias flac2mp3="mkdir -p mp3; for f in *.flac; do ffmpeg -i \"$f\" -ab 320k -acodec libmp3lame \"mp3/${f%.flac}.mp3\"; done"
+# Tools
 alias lg="lazygit"
 alias ls="lsd"
 
+# Homebrew
 alias brewfile="rm Brewfile && brew bundle dump"
 alias letsbrew="brew update && brew upgrade && brew cleanup"
 
+# Other
 alias wthr="curl wttr.in/Sevilla"

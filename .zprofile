@@ -17,7 +17,7 @@ fi
 # Set up fzf key bindings and fuzzy completion
 source <(fzf --zsh)
 
-fastfetch
+export PATH="/opt/homebrew/opt/libpq@17/bin:$PATH"
+export PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"
 
-# Added by Obsidian
-export PATH="$PATH:/Applications/Obsidian.app/Contents/MacOS"
+fastfetch

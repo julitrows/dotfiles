@@ -1,0 +1,20 @@
+# EC2 instances through AWS Session Manager
+Host i-* mi-*
+  User <SSH_USER>
+  IdentityFile ~/.ssh/<KEY>
+  ProxyCommand sh -c "aws ssm start-session --target %h --document-name AWS-StartSSHSession --parameters 'portNumber=%p' --profile <PROFILE>"
+
+# Database tunnel through an instance
+Host db-tunnel
+  Hostname <INSTANCE_ID>
+  User <SSH_USER>
+  IdentityFile ~/.ssh/<KEY>
+  ProxyCommand sh -c "aws ssm start-session --target %h --document-name AWS-StartSSHSession --parameters 'portNumber=%p' --profile <PROFILE>"
+  SessionType none
+  LocalForward 5432 <DB_HOST>:5432
+
+Host *
+  PreferredAuthentications publickey
+  Compression yes
+  ServerAliveInterval 60
+  ServerAliveCountMax 20

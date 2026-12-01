@@ -9,11 +9,11 @@ I decided then it was finally a good time to set up a dotfiles repo and learn mo
 ## Branches
 
 - `intel-macos` branch is my personal laptop: old trusty intel macbook from 2021. What's there works but it is basic. Things may be missing.
-- `work-machine` is the work laptop I use now: an M3. This branch will see most movement. Some things will eventually end up in the `intel-macos` branch.
+- `macos-work` (this branch) is a generic starting point for an Apple Silicon work laptop. It has no employer-specific config.
 
 ## Dependencies
 
-- Homebrew. Use `brew bundle install` to install deps listed on the [`Brewfile`](https://github.com/julitrows/dotfiles/blob/work-machine/Brewfile). Some like postgres and redis need some additional set up as services in the OS.
+- Homebrew. Use `brew bundle install` to install deps listed on the [`Brewfile`](https://github.com/julitrows/dotfiles/blob/macos-work/Brewfile). Some like postgres and redis need some additional set up as services in the OS.
 - Oh My Zsh.
 
 ## How to use the files
@@ -45,3 +45,7 @@ lrwxr-xr-x@  1 <you>  staff    26B Jun 17 14:13 .wezterm.lua -> Code/dotfiles/.w
 lrwxr-xr-x@ 1 <you>  staff    53B Jun 17 15:00 config.yml -> /Users/<you>/Code/dotfiles/.config/lazygit/config.yml
 # ...
 ```
+
+## Work config
+
+This repo is public. Keep employer URLs, hosts, account IDs, emails and Jira config out of it. `examples/` has placeholder AWS and SSH files to copy to `~/.aws/config` and `~/.ssh/config`; don't symlink them. For a work git email, use an `includeIf` in a file outside the repo.
