@@ -9,7 +9,7 @@ I decided then it was finally a good time to set up a dotfiles repo and learn mo
 ## Branches
 
 - `intel-macos` branch is my personal laptop: old trusty intel macbook from 2021. What's there works but it is basic. Things may be missing.
-- `work-machine` is the work laptop I use now: an M3. This branch will see most movement. Some things will eventually end up in the `intel-macos` branch.
+- `macos-work` is a generic starting point for an Apple Silicon work laptop. It has no employer-specific config.
 - `omarchy-mac` (this branch) is a T2 MacBook running [Omarchy](https://omarchy.org/) (Arch Linux). It only has config for software installed there.
 
 ## Dependencies
