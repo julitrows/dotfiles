@@ -14,6 +14,7 @@ I decided then it was finally a good time to set up a dotfiles repo and learn mo
 
 ## Dependencies
 
+- `mise`: creates the links (`mise.toml`).
 - `git-delta`: used by the git and lazygit configs.
 - `lazygit` 0.66 or newer: older versions may not know the `diffRenderers` setting.
 - `gh` and `glab`: git credential helpers.
@@ -21,15 +22,17 @@ I decided then it was finally a good time to set up a dotfiles repo and learn mo
 
 ## How to use the files
 
-1. Clone the repo to `~/code/dotfiles` and check out this branch.
-2. Except for `.gitignore` and this `README`, the repo structure mirrors your `~` folder.
-3. Symlink individual files, not folders, since many config folders also hold app state. Back up any existing file first.
+The repo structure mirrors your `~` folder. `mise.toml` links every file in it to the same path under `~`, except the ones it excludes.
 
 ```sh
-mkdir -p ~/.config/git ~/.config/lazygit
-ln -s ~/code/dotfiles/.config/git/config ~/.config/git/config
-ln -s ~/code/dotfiles/.config/lazygit/config.yml ~/.config/lazygit/config.yml
-ln -s ~/code/dotfiles/.pryrc ~/.pryrc
+git clone -b omarchy-mac https://github.com/julitrows/dotfiles.git ~/code/dotfiles
+cd ~/code/dotfiles
+mise trust                 # once per machine
+mise dot apply --dry-run   # preview
+mise dot apply
 ```
 
-4. Programs can write through the links (for example `git config --global` or lazygit migrations), so check `git diff` before pushing: this repo is public.
+- `mise dot apply` stops if a real file is in the way. `--force` replaces it and discards its content, so back it up or copy it into the repo first.
+- To add a file, put it in the repo at the same path it has under `~` and apply again.
+- After Omarchy updates, check `mise dot status` and `git status`: some tools replace links or write through them.
+- This repo is public. `~/.config/omarchy/shell.json` stays out because it has coordinates and Omarchy replaces links to it.

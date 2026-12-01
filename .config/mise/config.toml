@@ -1,0 +1,24 @@
+[tools]
+aube = { version = "latest", workflow = ["release-plz.yml@refs/heads/main", "release.yml@refs/heads/main"] }
+glab = "latest"
+go = "1.27"
+ruby = "4.0.10"
+
+[settings.upgrade]
+auto_prune = true
+
+[settings]
+npm.package_manager = "aube"
+# Hide tools Omarchy declares in /etc/mise/conf.d/omarchy-tools.toml that I don't want
+disable_tools = [
+  "basecamp",
+  "hey-cli",
+  "http:devin",
+  "http:kiro-cli",
+  "npm:@deepseek-ai/dsh",
+  "npm:@kilocode/cli",
+  "npm:@minimax-ai/code",
+  "npm:@moonshot-ai/kimi-code",
+  "npm:command-code",
+  "npm:freebuff",
+]

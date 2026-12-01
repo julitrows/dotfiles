@@ -1,0 +1,21 @@
+{
+  "minimap": {
+    "max_width_columns": 120,
+    "thumb_border": "left_open",
+    "show": "auto"
+  },
+  "show_wrap_guides": true,
+  "wrap_guides": [80, 120], "buffer_font_size": 13.0, "agent_buffer_font_size": 13.0, "markdown_preview": {"font_size":13.0}, "agent_ui_font_size": 13.0, "ui_font_size": 14.0, "terminal": {"font_size":13.0}, "agent_servers": {
+    "claude-acp": {
+      "type": "registry"
+    }
+  }, "scroll_beyond_last_line": "off", "outline_panel": {"dock":"right"}, "collaboration_panel": {"dock":"left"}, "agent": {"terminal_init_command": "claude",
+                                                                                                                            "threads_sidebar": {"position":"right"}, "dock":"right","favorite_models":[],"model_parameters":[]}, "git_panel": {"dock":"left"}, "cli_default_open_behavior": "new_window", "tab_size": 2, "gutter": {"min_line_number_digits":0}, "show_whitespaces": "all", "prettier": {"allowed":true}, "project_panel": {"dock":"left"}, "tabs": {"file_icons": true, "git_status":true}, "title_bar": {"show_branch_status_icon":true}, "status_bar": {"line_endings_button":true}, "session": {"trust_all_worktrees":true}, "vim_mode": false, "icon_theme": {
+    "mode": "dark",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  }, "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "Ayu Dark"
+  }}
