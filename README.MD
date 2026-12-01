@@ -36,3 +36,15 @@ mise dot apply
 - To add a file, put it in the repo at the same path it has under `~` and apply again.
 - After Omarchy updates, check `mise dot status` and `git status`: some tools replace links or write through them.
 - This repo is public. `~/.config/omarchy/shell.json` stays out because it has coordinates and Omarchy replaces links to it.
+
+## Packages and plugins
+
+`lists/` holds what was added on top of a stock Omarchy install. It is not linked, and has to be updated by hand.
+
+```sh
+sudo pacman -S --needed - < lists/pacman.txt
+omarchy pkg aur add $(cat lists/aur.txt)
+while read -r url <&3; do omarchy plugin add "$url" --enable; done 3< lists/plugins.txt
+```
+
+`t2bce_audio-alsa-ucm-conf` (T2 audio) is also installed but is not in the pacman repos or the AUR, so it is not listed.

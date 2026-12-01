@@ -1,4 +1,4 @@
 # Links every file in this repo to the same path under ~.
 # Preview: mise dot apply --dry-run    Apply: mise dot apply
 [dotfiles]
-"~" = { source = ".", mode = "symlink-each", exclude = ["mise.toml", "*.md", "*.MD", ".git", ".gitignore"] }
+"~" = { source = ".", mode = "symlink-each", exclude = ["mise.toml", "*.md", "*.MD", ".git", ".gitignore", "lists"] }

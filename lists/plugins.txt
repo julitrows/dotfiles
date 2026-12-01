@@ -1,0 +1,5 @@
+https://github.com/jasonwheritage/omarchy-lexicon.git
+https://github.com/crmne/omarchy-files.git
+https://github.com/crmne/omarchy-hyprmoncfg.git
+https://github.com/crmne/omastats.git
+https://github.com/Pegorim/omaplug.git

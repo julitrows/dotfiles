@@ -1,0 +1,7 @@
+autofirma
+dict-moby-thesaurus
+hyprmoncfg-bin
+tableplus
+tidal-hifi-bin
+tuxguitar
+wordnet-dictd
