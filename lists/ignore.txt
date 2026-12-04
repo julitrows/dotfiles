@@ -1,0 +1,25 @@
+# Installed packages that scripts/update-lists keeps out of pacman.txt and
+# aur.txt, on top of what Omarchy's own package lists and migrations install.
+# One name per line.
+
+# Base system and boot, set up by the Omarchy installer
+efibootmgr
+intel-ucode
+mkinitcpio
+sudo
+
+# Omarchy itself
+omarchy
+omarchy-keyring
+omarchy-settings
+owe-lockfeed  # added by an Omarchy migration
+
+# Left out of the first hand-made list
+clang
+llvm
+
+# T2 MacBook support, installed by Omarchy's T2 hardware setup
+apple-bcm-firmware
+
+# Not in the pacman repos or the AUR (see README)
+t2bce_audio-alsa-ucm-conf

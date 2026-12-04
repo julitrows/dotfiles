@@ -1,6 +1,7 @@
 autofirma
 dict-moby-thesaurus
 hyprmoncfg-bin
+obsidian-bin
 tableplus
 tidal-hifi-bin
 tuxguitar

@@ -39,7 +39,7 @@ mise dot apply
 
 ## Packages and plugins
 
-`lists/` holds what was added on top of a stock Omarchy install. It is not linked, and has to be updated by hand.
+`lists/` holds what was added on top of a stock Omarchy install. It is not linked. To refresh it from this machine, run `mise run lists` (or `scripts/update-lists`, optionally with `pacman`, `aur` or `plugins`), then review `git diff lists/`. Packages that Omarchy installs but that aren't in its package lists (base system, hardware support, migrations) go in `lists/ignore.txt`.
 
 ```sh
 sudo pacman -S --needed - < lists/pacman.txt

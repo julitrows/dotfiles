@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# Regenerate lists/ from what is installed on this machine.
+#
+#   lists/pacman.txt   explicitly installed repo packages not shipped by Omarchy
+#   lists/aur.txt      explicitly installed foreign (AUR) packages not shipped by Omarchy
+#   lists/plugins.txt  git URLs of the shell plugins in ~/.config/omarchy/plugins
+#
+# "Shipped by Omarchy" means listed in Omarchy's install/*.packages files for
+# this CPU. Anything else to keep out (base system, hardware support, packages
+# added by Omarchy migrations, packages not in any repo) goes in lists/ignore.txt.
+#
+# Usage: scripts/update-lists [pacman|aur|plugins]...   (default: all)
+# The files are rewritten in full; review the result with `git diff lists/`.
+
+set -euo pipefail
+
+repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+lists="$repo/lists"
+omarchy="${OMARCHY_PATH:-/usr/share/omarchy}"
+plugins_dir="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/plugins"
+
+# Package names from files with one name per line and # comments.
+names() { sed 's/#.*//; s/[[:space:]]//g' "$@" | grep -v '^$' || true; }
+
+# Packages Omarchy installs itself, so they don't belong in the lists.
+excluded() {
+  {
+    # Shared lists plus the ones for this CPU (x86_64-only, aarch64-*...).
+    local f
+    for f in "$omarchy"/install/omarchy-*.packages; do
+      case ${f##*/} in
+        omarchy-base.packages | omarchy-other.packages | *"$(uname -m)"*) names "$f" ;;
+      esac
+    done
+    # Migrations are not read: many install packages only on some hardware.
+    # Add the ones that apply here to ignore.txt.
+    if [[ -f $lists/ignore.txt ]]; then names "$lists/ignore.txt"; fi
+  } | sort -u
+}
+
+# Write stdin to a list, report what changed against the previous version.
+write_list() {
+  local file=$1 tmp
+  tmp=$(mktemp)
+  cat > "$tmp"
+  if [[ -f $file ]] && cmp -s "$tmp" "$file"; then
+    echo "$(basename "$file"): unchanged ($(wc -l < "$file") entries)"
+  else
+    echo "$(basename "$file"): updated ($(wc -l < "$tmp") entries)"
+    if [[ -f $file ]]; then
+      diff <(sort "$file") <(sort "$tmp") | sed -n 's/^</  -/p; s/^>/  +/p' || true
+    fi
+    mv "$tmp" "$file"
+    return
+  fi
+  rm -f "$tmp"
+}
+
+update_packages() {
+  local kind=$1 flag=$2
+  pacman -Qqe"$flag" | sort | comm -23 - <(excluded) | write_list "$lists/$kind.txt"
+}
+
+update_plugins() {
+  local dir url
+  [[ -d $plugins_dir ]] || { echo "plugins.txt: skipped, no $plugins_dir" >&2; return; }
+  for dir in "$plugins_dir"/*/; do
+    if url=$(git -C "$dir" remote get-url origin 2>/dev/null); then
+      echo "$url"
+    else
+      echo "plugins.txt: $(basename "$dir") has no git remote, not listed" >&2
+    fi
+  done | sort -u | write_list "$lists/plugins.txt"
+}
+
+if [[ ! -f $omarchy/install/omarchy-base.packages ]]; then
+  echo "can't find Omarchy's package lists in $omarchy/install; set OMARCHY_PATH" >&2
+  exit 1
+fi
+
+mkdir -p "$lists"
+targets=("$@")
+((${#targets[@]})) || targets=(pacman aur plugins)
+for target in "${targets[@]}"; do
+  case $target in
+    pacman) update_packages pacman n ;;
+    aur) update_packages aur m ;;
+    plugins) update_plugins ;;
+    *) echo "unknown list: $target (expected pacman, aur or plugins)" >&2; exit 2 ;;
+  esac
+done
