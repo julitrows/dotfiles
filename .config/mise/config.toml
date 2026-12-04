@@ -2,6 +2,8 @@
 aube = { version = "latest", workflow = ["release-plz.yml@refs/heads/main", "release.yml@refs/heads/main"] }
 glab = "latest"
 go = "1.27"
+"npm:@moonshot-ai/kimi-code" = "latest"
+osv-scanner = "2.7.1"
 ruby = "4.0.10"
 
 [settings.upgrade]
