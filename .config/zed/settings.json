@@ -13,9 +13,9 @@
                                                                                                                             "threads_sidebar": {"position":"right"}, "dock":"right","favorite_models":[],"model_parameters":[]}, "git_panel": {"dock":"left"}, "cli_default_open_behavior": "new_window", "tab_size": 2, "gutter": {"min_line_number_digits":0}, "show_whitespaces": "all", "prettier": {"allowed":true}, "project_panel": {"dock":"left"}, "tabs": {"file_icons": true, "git_status":true}, "title_bar": {"show_branch_status_icon":true}, "status_bar": {"line_endings_button":true}, "session": {"trust_all_worktrees":true}, "vim_mode": false, "icon_theme": {
     "mode": "dark",
     "light": "Zed (Default)",
-    "dark": "Zed (Default)"
+    "dark": "Catppuccin Mocha"
   }, "theme": {
     "mode": "dark",
     "light": "One Light",
-    "dark": "Ayu Dark"
+    "dark": "Catppuccin Mocha"
   }}
